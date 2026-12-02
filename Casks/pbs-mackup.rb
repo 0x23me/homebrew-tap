@@ -1,6 +1,6 @@
 cask "pbs-mackup" do
-  version "0.6.0"
-  sha256 "bd53bc456d6f9568a847e37073b0cc3f84e791a796e16e249c5b3b075caba6ea"
+  version "0.7.0"
+  sha256 "080c8a93a1e9f03bd5f8d49594ebed1b24b3e795656b9e273c80480fd5a416cb"
 
   url "https://github.com/0x23me/pbs-mackup/releases/download/v#{version}/PBSMackup-#{version}.zip"
   name "PBS Mackup"
@@ -8,7 +8,7 @@ cask "pbs-mackup" do
   homepage "https://github.com/0x23me/pbs-mackup"
 
   depends_on arch: :arm64
-  depends_on macos: :tahoe
+  depends_on macos: :sequoia
 
   app "PBSMackup.app"
 
@@ -20,11 +20,10 @@ cask "pbs-mackup" do
             ],
             quit:      "me.0x23.pbs-mackup"
 
-  # The restore daemon removes its right, its state and the folder it restores in when a
-  # restore is finished; script and delete are for an app that is removed in the middle of
-  # one. The folder in /Users holds only what came from a backup. A home folder that a
-  # restore set aside (<home>.before-restore) is its owner's files and stays, and so does
-  # the Keychain, where the encryption key is.
+  # The restore daemon cleans up its authorization right, state and staging folder after a
+  # restore; script and delete cover an uninstall mid-restore. The /Users staging folder holds
+  # only restored data. Kept on purpose: <home>.before-restore (the user's original files) and
+  # the Keychain (holds the encryption key).
   zap script: {
         executable:   "/usr/bin/security",
         args:         ["authorizationdb", "remove", "me.0x23.pbs-mackup.restore-home"],
