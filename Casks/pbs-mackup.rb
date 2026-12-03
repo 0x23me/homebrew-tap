@@ -1,12 +1,14 @@
 cask "pbs-mackup" do
-  version "0.7.0"
-  sha256 "080c8a93a1e9f03bd5f8d49594ebed1b24b3e795656b9e273c80480fd5a416cb"
+  version "0.8.0"
+  sha256 "21cdea108e2c420f737cea5701c5785777c44aa65d34eee93e0f5def42f1d169"
 
   url "https://github.com/0x23me/pbs-mackup/releases/download/v#{version}/PBSMackup-#{version}.zip"
   name "PBS Mackup"
   desc "Home folder backups to a Proxmox Backup Server"
   homepage "https://github.com/0x23me/pbs-mackup"
 
+  # The app updates itself, so "brew upgrade" leaves it alone unless asked with --greedy.
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
@@ -36,8 +38,10 @@ cask "pbs-mackup" do
       ],
       trash:  [
         "~/Library/Application Support/pbs-mackup",
+        "~/Library/Caches/me.0x23.pbs-mackup",
         "~/Library/Caches/pbs-mackup",
         "~/Library/Group Containers/33C888LZ98.me.0x23.pbs-mackup",
+        "~/Library/HTTPStorages/me.0x23.pbs-mackup",
         "~/Library/Preferences/me.0x23.pbs-mackup.plist",
       ]
 
