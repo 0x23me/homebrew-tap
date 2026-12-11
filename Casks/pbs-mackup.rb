@@ -1,6 +1,6 @@
 cask "pbs-mackup" do
-  version "0.9.2"
-  sha256 "8cba4bcb17d653394778324e8bb57fc4eb621582d78768592c418177b8b7cc60"
+  version "0.9.3"
+  sha256 "38f04fb7ceb74e0ec590420d91be6b717d19b786438bd8d77c4187ea068d57d5"
 
   url "https://github.com/0x23me/pbs-mackup/releases/download/v#{version}/PBSMackup-#{version}.zip"
   name "PBS Mackup"
