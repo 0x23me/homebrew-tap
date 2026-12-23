@@ -1,6 +1,6 @@
 cask "priel" do
-  version "0.2.0"
-  sha256 "b5797df53448bfe9a34b08b4ce8c0e530e89d79c6cba25d76893642b8e006aec"
+  version "0.2.1"
+  sha256 "3b691d0ff5fc217db868e5ea334fc49bb7cab9b9d1d2fbcabc3f5780799923f5"
 
   url "https://github.com/0x23me/priel/releases/download/v#{version}/Priel-#{version}.zip"
   name "Priel"
