@@ -1,12 +1,14 @@
 cask "priel" do
-  version "0.2.1"
-  sha256 "3b691d0ff5fc217db868e5ea334fc49bb7cab9b9d1d2fbcabc3f5780799923f5"
+  version "0.3.0"
+  sha256 "ec64df77e3a182a5bbb15ba44fa7682b9f81c7b64a8297f31a3c20cc593ab017"
 
   url "https://github.com/0x23me/priel/releases/download/v#{version}/Priel-#{version}.zip"
   name "Priel"
   desc "Menu bar switch and status for the juist mesh VPN"
   homepage "https://0x23me.github.io/priel/"
 
+  # The app updates itself, so "brew upgrade" leaves it alone unless asked with --greedy.
+  auto_updates true
   depends_on macos: :sonoma
 
   app "Priel.app"
